@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email confirmed — Weavely</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #2b2f38;
+        --muted: #6b7280;
+        --bg: #ffffff;
+        --line: #eceef1;
+        --accent: #5b5bd6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #f2f3f5;
+          --muted: #9aa1ad;
+          --bg: #14161a;
+          --line: #2a2e36;
+          --accent: #9a9af5;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 32px 0 8px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 32px 0 8px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      li {
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="./">Weavely</a><a href="privacy.html">Privacy policy</a
+        ><a href="terms.html">Terms of use</a>
+      </nav>
+      <h1 id="t">Your email is confirmed</h1>
+      <p id="m">Thanks. Go back to the Weavely app and sign in with your email and password.</p>
+      <p class="meta">You can close this page.</p>
+      <script>
+        // The sign-in service adds details after "#". Show a clear message if the link failed, then remove them from the address bar.
+        (function () {
+          var h = location.hash + location.search;
+          if (/error=/.test(h)) {
+            document.getElementById('t').textContent = 'This link did not work';
+            document.getElementById('m').textContent =
+              'The link may have expired or already been used. Open the Weavely app and try to sign in. If it says your email is not confirmed, sign up again to get a new link.';
+          }
+          if (history.replaceState) history.replaceState(null, '', location.pathname);
+        })();
+      </script>
+    </main>
+  </body>
+</html>
