@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Email confirmed — Weavely</title>
     <style>
@@ -9,84 +10,142 @@
         color-scheme: light dark;
         --ink: #2b2f38;
         --muted: #6b7280;
-        --bg: #ffffff;
+        --bg: #f6f6fb;
+        --card: #ffffff;
         --line: #eceef1;
         --accent: #5b5bd6;
+        --soft: #ecebfb;
+        --warn: #fbe3d8;
+        --warn-ink: #8a3b12;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --ink: #f2f3f5;
           --muted: #9aa1ad;
-          --bg: #14161a;
+          --bg: #101216;
+          --card: #1a1d23;
           --line: #2a2e36;
           --accent: #9a9af5;
+          --soft: #26264a;
+          --warn: #4a2a1c;
+          --warn-ink: #f6c9b3;
         }
+      }
+      * {
+        box-sizing: border-box;
       }
       body {
         margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
         background: var(--bg);
         color: var(--ink);
         font:
-          17px/1.6 system-ui,
+          17px/1.55 system-ui,
           -apple-system,
           'Segoe UI',
           sans-serif;
       }
       main {
-        max-width: 680px;
-        margin: 0 auto;
-        padding: 40px 24px 80px;
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 40px 28px 32px;
+        text-align: center;
       }
-      nav {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--line);
-        font-size: 15px;
+      .logo {
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
       }
-      a {
+      .name {
+        margin: 12px 0 28px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--soft);
         color: var(--accent);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .badge.bad {
+        background: var(--warn);
+        color: var(--warn-ink);
       }
       h1 {
-        font-size: 30px;
+        margin: 16px 0 8px;
+        font-size: 26px;
         line-height: 1.2;
-        margin: 32px 0 8px;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
       }
-      h2 {
-        font-size: 19px;
-        margin: 32px 0 8px;
-      }
-      .meta {
+      p {
+        margin: 0;
         color: var(--muted);
-        font-size: 14px;
+        text-wrap: pretty;
       }
-      li {
-        margin: 6px 0;
+      .steps {
+        margin: 24px 0 0;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: var(--bg);
+        text-align: left;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .steps b {
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--muted);
       }
     </style>
   </head>
   <body>
     <main>
-      <nav>
-        <a href="./">Weavely</a><a href="privacy.html">Privacy policy</a
-        ><a href="terms.html">Terms of use</a>
-      </nav>
+      <img class="logo" src="icon.png" alt="" />
+      <div class="name">Weavely</div>
+      <span class="badge" id="b">✓ Confirmed</span>
       <h1 id="t">Your email is confirmed</h1>
-      <p id="m">Thanks. Go back to the Weavely app and sign in with your email and password.</p>
-      <p class="meta">You can close this page.</p>
-      <script>
-        // The sign-in service adds details after "#". Show a clear message if the link failed, then remove them from the address bar.
-        (function () {
-          var h = location.hash + location.search;
-          if (/error=/.test(h)) {
-            document.getElementById('t').textContent = 'This link did not work';
-            document.getElementById('m').textContent =
-              'The link may have expired or already been used. Open the Weavely app and try to sign in. If it says your email is not confirmed, sign up again to get a new link.';
-          }
-          if (history.replaceState) history.replaceState(null, '', location.pathname);
-        })();
-      </script>
+      <p id="m">Your account is ready. One step left.</p>
+      <div class="steps" id="s">
+        <b>Next:</b> open the Weavely app and sign in with your email and password.
+      </div>
+      <footer>You can close this page. · <a href="./">Help</a></footer>
     </main>
+    <script>
+      // The sign-in service adds details after "#". Show a clear message if the link failed,
+      // then remove them from the address bar.
+      (function () {
+        var h = location.hash + location.search;
+        if (/error=/.test(h)) {
+          var b = document.getElementById('b');
+          b.textContent = 'Link not valid';
+          b.className = 'badge bad';
+          document.getElementById('t').textContent = 'This link did not work';
+          document.getElementById('m').textContent = 'It may have expired or already been used.';
+          document.getElementById('s').innerHTML =
+            '<b>Try this:</b> open the Weavely app and sign in. If it says your email is not confirmed, sign up again to get a new link.';
+        }
+        if (history.replaceState) history.replaceState(null, '', location.pathname);
+      })();
+    </script>
   </body>
 </html>

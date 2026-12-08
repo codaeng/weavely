@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy — Weavely</title>
     <style>
@@ -38,6 +39,7 @@
         padding: 40px 24px 80px;
       }
       nav {
+        align-items: center;
         display: flex;
         gap: 20px;
         flex-wrap: wrap;
@@ -64,13 +66,27 @@
       li {
         margin: 6px 0;
       }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: auto;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 18px;
+        text-decoration: none;
+      }
+      .brand img {
+        border-radius: 9px;
+      }
     </style>
   </head>
   <body>
     <main>
       <nav>
-        <a href="./">Weavely</a><a href="privacy.html">Privacy policy</a
-        ><a href="terms.html">Terms of use</a>
+        <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36" />Weavely</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
       </nav>
       <h1>Weavely — Privacy Policy</h1>
       <p class="meta">Last updated: 8 December 2026</p>
